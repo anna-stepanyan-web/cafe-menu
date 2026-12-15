@@ -81,31 +81,62 @@ background:#75472e;color:white;border:0;
 padding:12px 20px;border-radius:30px;cursor:pointer;
 }
 
-/* HERO */
+/* HERO WITH VIDEO */
 .hero{
-min-height:85vh;display:grid;grid-template-columns:1fr 1fr;
+min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
 align-items:center;padding:70px 9%;gap:40px;
+position:relative;overflow:hidden;
 }
-.hero h1{font-size:clamp(45px,6vw,75px);line-height:1.1;margin:20px 0}
+.hero-video-wrap{
+position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;
+}
+.hero-video{
+width:100%;height:100%;object-fit:cover;
+}
+.video-overlay{
+position:absolute;top:0;left:0;width:100%;height:100%;
+background:linear-gradient(to right, rgba(248,242,233,0.95) 40%, rgba(248,242,233,0.4) 100%);
+}
+.hero h1{font-size:clamp(45px,6vw,75px);line-height:1.1;margin:20px 0;position:relative;z-index:1}
 .hero h1 span{color:#b77b4b;font-style:italic}
-.hero p{color:#846d5b;line-height:1.8;margin-bottom:28px}
-.hero-img-wrap{
-position:relative;width:100%;height:470px;
-border-radius:48% 48% 15px 15px;overflow:hidden;
-box-shadow:20px 20px 0 #e8d7c2;
-animation:float 5s infinite ease-in-out;
-}
-.hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+.hero p{color:#846d5b;line-height:1.8;margin-bottom:28px;position:relative;z-index:1;max-width:500px}
 .btn{
 display:inline-block;background:#75472e;color:white;
-padding:15px 28px;border-radius:30px;text-decoration:none;transition:.3s; border: none; font-size: 16px;
+padding:15px 28px;border-radius:30px;text-decoration:none;transition:.3s; border: none; font-size: 16px; position:relative; z-index:1;
 }
-.btn:hover{background:#b77b4b;transform:translateY(-4px)}
+.btn:hover{background:#b77b4b;transform:translateY(-4px);box-shadow:0 10px 20px rgba(117,71,46,0.3)}
+
+/* FLOATING BEANS ANIMATION */
+.floating-bean{
+position:absolute;
+font-size:24px;
+opacity:0.15;
+animation:floatBean 15s infinite linear;
+z-index:0;
+pointer-events:none;
+}
+@keyframes floatBean{
+0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+10%{opacity:0.15}
+90%{opacity:0.15}
+100%{transform:translateY(-100px) rotate(360deg);opacity:0}
+}
 
 section{padding:85px 9%}
 .heading{text-align:center;margin-bottom:45px}
 .heading h2{font-size:42px;margin-bottom:12px}
 .heading p{color:#987e68}
+
+/* SCROLL REVEAL */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:all 0.9s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
 
 /* MENU */
 .categories{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:35px}
@@ -114,13 +145,18 @@ border:1px solid #c8a98d;background:transparent;color:#75472e;
 padding:12px 22px;border-radius:25px;cursor:pointer;transition:.3s;
 }
 .categories button.active,.categories button:hover{background:#75472e;color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;perspective:1000px;}
 .product{
 background:#fffaf3;border-radius:18px;overflow:hidden;
-box-shadow:0 8px 25px #65432b12;transition:.35s;
+box-shadow:0 8px 25px #65432b12;transition:transform 0.3s ease, box-shadow 0.3s ease;
+transform-style:preserve-3d;
 }
-.product:hover{transform:translateY(-9px)}
-.product img{width:100%;height:210px;object-fit:cover}
+.product:hover{
+transform:translateY(-12px) rotateX(5deg) rotateY(-5deg);
+box-shadow:0 20px 40px rgba(101,67,43,0.2);
+}
+.product img{width:100%;height:210px;object-fit:cover;transition:transform 0.5s}
+.product:hover img{transform:scale(1.05)}
 .info{padding:22px}
 .info h3{font-size:22px;margin-bottom:8px}
 .info p{color:#987e68;font-size:14px;line-height:1.5}
@@ -128,8 +164,9 @@ box-shadow:0 8px 25px #65432b12;transition:.35s;
 .price{font-weight:bold;color:#a46b42;font-size:20px}
 .add{
 background:#75472e;color:white;border:0;
-padding:10px 16px;border-radius:20px;cursor:pointer;
+padding:10px 16px;border-radius:20px;cursor:pointer;transition:.2s;
 }
+.add:hover{background:#b77b4b}
 
 /* ABOUT */
 .about{background:#eadccb;text-align:center}
@@ -226,15 +263,13 @@ padding:15px 0;border-bottom:1px solid #eadccb;
 }
 .total{margin:25px 0;font-size:22px;font-weight:bold}
 
-@keyframes float{50%{transform:translateY(-12px)}}
-
 @media(max-width:700px){
 header{padding:17px 5%}
 nav{gap:12px}
 nav a{font-size:12px}
 .logo{font-size:22px}
 .hero{grid-template-columns:1fr;text-align:center;padding:65px 7%}
-.hero-img-wrap{height:330px}
+.hero p{margin:0 auto 28px auto}
 section{padding:65px 6%}
 .heading h2{font-size:34px}
 }
@@ -269,20 +304,29 @@ section{padding:65px 6%}
 <button class="cart" onclick="toggleCart()">🛒 <span id="count">0</span></button>
 </header>
 
-<!-- HOME -->
+<!-- HOME WITH VIDEO BACKGROUND -->
 <div id="home" class="hero">
-<div>
+<div class="hero-video-wrap">
+<video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80">
+<source src="https://videos.pexels.com/video-files/5527788/5527788-uhd_2560_1440_25fps.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+</div>
+<!-- Floating Beans -->
+<div class="floating-bean" style="left:10%; animation-duration:12s; font-size:30px;">☕</div>
+<div class="floating-bean" style="left:30%; animation-duration:18s; animation-delay:2s;">☕</div>
+<div class="floating-bean" style="left:60%; animation-duration:15s; animation-delay:5s;">☕</div>
+<div class="floating-bean" style="left:85%; animation-duration:20s; animation-delay:1s;">☕</div>
+
+<div class="reveal">
 <h1>Ձեր իդեալական <span>սուրճը</span>՝ պատրաստված սիրով</h1>
 <p>Մենք առաջարկում ենք թարմ բոված սուրճի լավագույն տեսականին, տաք և սառը խմիչքներ, ինչպես նաև համեղ աղանդերներ՝ ձեր օրը դարձնելու համար ավելի վառ և անմոռանալի:</p>
 <a href="#menu" class="btn">Դիտել Մենյուն</a>
 </div>
-<div class="hero-img-wrap">
-<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Coffee">
-</div>
 </div>
 
 <!-- MENU -->
-<section id="menu">
+<section id="menu" class="reveal">
 <div class="heading">
 <h2>Մեր Մենյուն</h2>
 <p>Ընտրեք ձեր սիրելի համը մեր թարմ և բարձրորակ տեսականուց</p>
@@ -342,7 +386,7 @@ section{padding:65px 6%}
 </section>
 
 <!-- FACTS -->
-<section id="facts" class="facts">
+<section id="facts" class="facts reveal">
 <div class="heading">
 <h2>Հետաքրքիր Փաստեր</h2>
 <p>Ինչ դուք գուցե չգիտեիք սուրճի մասին</p>
@@ -367,7 +411,7 @@ section{padding:65px 6%}
 </section>
 
 <!-- QR SECTION -->
-<section id="qr" class="qr-section">
+<section id="qr" class="qr-section reveal">
 <div class="heading">
 <h2>QR Մենյու</h2>
 <p>Սկանավորեք և պատվիրեք առանց հերթի</p>
@@ -389,7 +433,7 @@ section{padding:65px 6%}
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="about">
+<section id="about" class="about reveal">
 <div class="heading">
 <h2>Մեր Մասին</h2>
 </div>
@@ -397,7 +441,7 @@ section{padding:65px 6%}
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="contact">
+<section id="contact" class="contact reveal">
 <div class="heading">
 <h2>Կապ մեզ հետ</h2>
 <p>Հասցե՝ Երևան, Աբովյան փողոց 15<br>Հեռ.՝ +374 99 123 456<br>Էլ. հասցե՝ info@mocha.am</p>
@@ -418,7 +462,7 @@ section{padding:65px 6%}
 </div>
 <div id="cartItems"></div>
 <div class="total">Ընդհանուր: <span id="totalPrice">0</span> ֏</div>
-<button class="btn" style="width:100%; text-align:center;" onclick="checkout()">Պատվիրել</button>
+<button class="btn" style="width:100%; text-align:center; margin-top:20px;" onclick="checkout()">Պատվիրել</button>
 </div>
 
 <script>
@@ -426,6 +470,20 @@ section{padding:65px 6%}
 setTimeout(() => {
   document.getElementById('intro').classList.add('hide');
 }, 3500);
+
+// Scroll Reveal Animation
+const revealElements = document.querySelectorAll('.reveal');
+const revealOnScroll = () => {
+  const windowHeight = window.innerHeight;
+  revealElements.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) {
+      el.classList.add('active');
+    }
+  });
+};
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
 
 // Cart logic
 let cart = [];
@@ -491,6 +549,8 @@ function filterMenu(category, btn) {
   products.forEach(p => {
     if (category === 'all' || p.dataset.category === category) {
       p.style.display = 'block';
+      // Re-trigger animation for filtered items
+      setTimeout(() => p.style.opacity = '1', 50);
     } else {
       p.style.display = 'none';
     }
