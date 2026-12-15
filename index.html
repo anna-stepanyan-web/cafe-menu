@@ -98,7 +98,7 @@ animation:float 5s infinite ease-in-out;
 .hero-img-wrap img{width:100%;height:100%;object-fit:cover}
 .btn{
 display:inline-block;background:#75472e;color:white;
-padding:15px 28px;border-radius:30px;text-decoration:none;transition:.3s;
+padding:15px 28px;border-radius:30px;text-decoration:none;transition:.3s; border: none; font-size: 16px;
 }
 .btn:hover{background:#b77b4b;transform:translateY(-4px)}
 
@@ -260,11 +260,11 @@ section{padding:65px 6%}
 <header>
 <div class="logo">MOCHA.</div>
 <nav>
-<a href="#home">Գլdelays</a>
-<a href="#menu">Մdelays</a>
-<a href="#facts">Հdelays</a>
+<a href="#home">Գլխավոր</a>
+<a href="#menu">Մենյու</a>
+<a href="#facts">Փաստեր</a>
 <a href="#qr">QR</a>
-<a href="#about">Մdelays</a>
+<a href="#about">Մեր մասին</a>
 </nav>
 <button class="cart" onclick="toggleCart()">🛒 <span id="count">0</span></button>
 </header>
@@ -272,9 +272,250 @@ section{padding:65px 6%}
 <!-- HOME -->
 <div id="home" class="hero">
 <div>
-<p>☕ Ձdelays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays delays......
-</p>
+<h1>Ձեր իդեալական <span>սուրճը</span>՝ պատրաստված սիրով</h1>
+<p>Մենք առաջարկում ենք թարմ բոված սուրճի լավագույն տեսականին, տաք և սառը խմիչքներ, ինչպես նաև համեղ աղանդերներ՝ ձեր օրը դարձնելու համար ավելի վառ և անմոռանալի:</p>
+<a href="#menu" class="btn">Դիտել Մենյուն</a>
+</div>
+<div class="hero-img-wrap">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Coffee">
 </div>
 </div>
+
+<!-- MENU -->
+<section id="menu">
+<div class="heading">
+<h2>Մեր Մենյուն</h2>
+<p>Ընտրեք ձեր սիրելի համը մեր թարմ և բարձրորակ տեսականուց</p>
+</div>
+<div class="categories">
+<button class="active" onclick="filterMenu('all', this)">Բոլորը</button>
+<button onclick="filterMenu('hot', this)">Տաք խմիչքներ</button>
+<button onclick="filterMenu('cold', this)">Սառը խմիչքներ</button>
+<button onclick="filterMenu('dessert', this)">Աղանդեր</button>
+</div>
+<div class="products">
+<div class="product" data-category="hot">
+<img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?auto=format&fit=crop&w=400&q=80" alt="Espresso">
+<div class="info">
+<h3>Էսպրեսո</h3>
+<p>Դասական, հագեցած համով իտալական սուրճ</p>
+<div class="bottom">
+<span class="price">600 ֏</span>
+<button class="add" onclick="addToCart('Էսպրեսո', 600)">Ավելացնել</button>
+</div>
+</div>
+</div>
+<div class="product" data-category="hot">
+<img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" alt="Cappuccino">
+<div class="info">
+<h3>Կապուչինո</h3>
+<p>Նուրբ կաթի փրփուրով և էսպրեսոյի հարուստ համով</p>
+<div class="bottom">
+<span class="price">900 ֏</span>
+<button class="add" onclick="addToCart('Կապուչինո', 900)">Ավելացնել</button>
+</div>
+</div>
+</div>
+<div class="product" data-category="cold">
+<img src="https://images.unsplash.com/photo-1517701604599-bb29b5dd7359?auto=format&fit=crop&w=400&q=80" alt="Iced Coffee">
+<div class="info">
+<h3>Սառը Սուրճ</h3>
+<p>Թարմացնող սառը սուրճ սառույցի հետ</p>
+<div class="bottom">
+<span class="price">1200 ֏</span>
+<button class="add" onclick="addToCart('Սառը Սուրճ', 1200)">Ավելացնել</button>
+</div>
+</div>
+</div>
+<div class="product" data-category="dessert">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80" alt="Croissant">
+<div class="info">
+<h3>Կրուասան</h3>
+<p>Թարմ թխված, կարագային փխրուն կրուասան</p>
+<div class="bottom">
+<span class="price">700 ֏</span>
+<button class="add" onclick="addToCart('Կրուասան', 700)">Ավելացնել</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FACTS -->
+<section id="facts" class="facts">
+<div class="heading">
+<h2>Հետաքրքիր Փաստեր</h2>
+<p>Ինչ դուք գուցե չգիտեիք սուրճի մասին</p>
+</div>
+<div class="facts-grid">
+<div class="fact-card">
+<span class="fact-icon">☕</span>
+<h3>Երկրորդ ամենասիրված խմիչքը</h3>
+<p>Սուրճը աշխարհում ամենաշատ սպառվող խմիչքներից երկրորդն է՝ զիջելով միայն ջրին:</p>
+</div>
+<div class="fact-card">
+<span class="fact-icon">🌍</span>
+<h3>Պտուղ, ոչ թե հատիկ</h3>
+<p>Այն, ինչ մենք անվանում ենք սուրճի հատիկ, իրականում սուրճի պտղի կորիզն է:</p>
+</div>
+<div class="fact-card">
+<span class="fact-icon">🏛️</span>
+<h3>Պատմական ակունքներ</h3>
+<p>Աշխարհի առաջին սրճարանը բացվել է 15-րդ դարում Օսմանյան կայսրությունում:</p>
+</div>
+</div>
+</section>
+
+<!-- QR SECTION -->
+<section id="qr" class="qr-section">
+<div class="heading">
+<h2>QR Մենյու</h2>
+<p>Սկանավորեք և պատվիրեք առանց հերթի</p>
+</div>
+<div class="qr-container">
+<div class="qr-card">
+<h3>Սրճարանի Մենյու</h3>
+<p>Սկանավորեք այս կոդը՝ մեր լիարժեք թվային մենյուն տեսնելու համար:</p>
+<div id="qrcode1" class="qr-code"></div>
+<div class="qr-label">Սկանավորել</div>
+</div>
+<div class="qr-card">
+<h3>Wi-Fi Մուտք</h3>
+<p>Միացեք մեր անվճար Wi-Fi ցանցին՝ սկանավորելով ստորև նշված կոդը:</p>
+<div id="qrcode2" class="qr-code"></div>
+<div class="qr-label">Միանալ</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+<div class="heading">
+<h2>Մեր Մասին</h2>
+</div>
+<p>MOCHA Coffee House-ը ստեղծվել է սուրճի իսկական սիրահարների համար: Մենք օգտագործում ենք միայն բարձրորակ, արաբիկա տեսակի սուրճի հատիկներ և թարմ բաղադրիչներ՝ ձեզ տրամադրելու լավագույն համը և անմոռանալի մթնոլորտը: Յուրաքանչյուր բաժակ սուրճ պատրաստվում է սիրով և պրոֆեսիոնալիզմով:</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+<div class="heading">
+<h2>Կապ մեզ հետ</h2>
+<p>Հասցե՝ Երևան, Աբովյան փողոց 15<br>Հեռ.՝ +374 99 123 456<br>Էլ. հասցե՝ info@mocha.am</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="logo">MOCHA.</div>
+<p>© 2026 MOCHA Coffee House. Բոլոր իրավունքները պաշտպանված են:</p>
+</footer>
+
+<!-- CART PANEL -->
+<div id="cartPanel">
+<div class="cart-head">
+<h3>Ձեր զամբյուղը</h3>
+<button onclick="toggleCart()">✕</button>
+</div>
+<div id="cartItems"></div>
+<div class="total">Ընդհանուր: <span id="totalPrice">0</span> ֏</div>
+<button class="btn" style="width:100%; text-align:center;" onclick="checkout()">Պատվիրել</button>
+</div>
+
+<script>
+// Intro animation
+setTimeout(() => {
+  document.getElementById('intro').classList.add('hide');
+}, 3500);
+
+// Cart logic
+let cart = [];
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+}
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  updateCart();
+  toggleCart();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById('cartItems');
+  const count = document.getElementById('count');
+  const totalPrice = document.getElementById('totalPrice');
+  
+  cartItems.innerHTML = '';
+  let total = 0;
+  
+  cart.forEach((item, index) => {
+    total += item.price;
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <div style="font-weight:bold;">${item.name}</div>
+          <div style="color:#987e68; font-size:14px;">${item.price} ֏</div>
+        </div>
+        <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#b77b4b; cursor:pointer; font-size:18px;">✕</button>
+      </div>
+    `;
+  });
+  
+  count.innerText = cart.length;
+  totalPrice.innerText = total;
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert('Ձեր զամբյուղը դատարկ է:');
+    return;
+  }
+  alert('Շնորհակալություն պատվերի համար: Ձեր պատվերը ընդունված է:');
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+// Menu filter
+function filterMenu(category, btn) {
+  const products = document.querySelectorAll('.product');
+  const buttons = document.querySelectorAll('.categories button');
+  
+  buttons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  products.forEach(p => {
+    if (category === 'all' || p.dataset.category === category) {
+      p.style.display = 'block';
+    } else {
+      p.style.display = 'none';
+    }
+  });
+}
+
+// QR Codes Generation
+window.onload = function() {
+  new QRCode(document.getElementById("qrcode1"), {
+    text: "https://www.coffeeshopcompany.com/menu",
+    width: 128,
+    height: 128,
+    colorDark : "#75472e",
+    colorLight : "#ffffff",
+    correctLevel : QRCode.CorrectLevel.H
+  });
+  new QRCode(document.getElementById("qrcode2"), {
+    text: "WIFI:T:WPA;S:MOCHA_Guest;P:coffee2026;;",
+    width: 128,
+    height: 128,
+    colorDark : "#75472e",
+    colorLight : "#ffffff",
+    correctLevel : QRCode.CorrectLevel.H
+  });
+};
+</script>
 </body>
 </html>
