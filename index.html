@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -29,29 +28,29 @@ color:#e8c29e;font-size:42px;letter-spacing:12px;margin-bottom:60px;
 animation:logo 2s ease infinite alternate;
 text-shadow:0 0 20px rgba(232,194,158,0.5);
 }
-.cup{
+.cup-intro{
 width:180px;height:145px;position:relative;
 border:5px solid #e9d1b6;border-radius:8px 8px 55px 55px;border-top:0;
 overflow:hidden;background:#f5e6d4;
 }
-.coffee{
+.coffee-intro{
 position:absolute;bottom:0;left:0;width:100%;height:0;
 background:linear-gradient(#a86a40,#422316);
 animation:fill 3.5s ease-in-out forwards;
 }
-.cup:after{
+.cup-intro:after{
 content:"";position:absolute;right:-54px;top:22px;
 width:48px;height:65px;border:7px solid #e9d1b6;border-radius:50%;
 }
 .plate{width:250px;height:14px;background:#e9d1b6;border-radius:50%;margin-top:7px}
-.steam{
+.steam-intro{
 position:absolute;top:-55px;width:12px;height:55px;
 background:#ffffff55;filter:blur(8px);border-radius:50%;
 animation:steam 2s infinite ease-in-out;
 }
-.steam:nth-child(2){left:40px;animation-delay:.5s}
-.steam:nth-child(3){left:85px;animation-delay:1s}
-.steam:nth-child(4){left:125px;animation-delay:.2s}
+.steam-intro:nth-child(2){left:40px;animation-delay:.5s}
+.steam-intro:nth-child(3){left:85px;animation-delay:1s}
+.steam-intro:nth-child(4){left:125px;animation-delay:.2s}
 .cup-area{position:relative}
 .loading-text{
 color:#e8c29e;letter-spacing:4px;margin-top:35px;font-size:12px;
@@ -137,6 +136,137 @@ transition:all 0.9s cubic-bezier(0.5, 0, 0, 1);
 .reveal.active{
 opacity:1;
 transform:translateY(0);
+}
+
+/* ========================================= */
+/* NEW: COFFEE MACHINE ANIMATION ABOVE MENU  */
+/* ========================================= */
+.coffee-machine-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+  position: relative;
+  height: 220px;
+  width: 200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.machine-body {
+  width: 160px;
+  height: 100px;
+  background: #39271e;
+  border-radius: 15px 15px 5px 5px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 20px rgba(57, 39, 30, 0.3);
+}
+
+.machine-body::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  background: #e8c29e;
+  border-radius: 50%;
+  border: 4px solid #75472e;
+}
+
+.machine-spout {
+  width: 40px;
+  height: 25px;
+  background: #5a3a2a;
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  z-index: 2;
+}
+
+.coffee-stream {
+  width: 8px;
+  height: 0;
+  background: linear-gradient(to bottom, #a86a40, #422316);
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  animation: pour 4s infinite ease-in-out;
+  z-index: 1;
+}
+
+.machine-cup {
+  width: 70px;
+  height: 55px;
+  background: #fffaf3;
+  border: 3px solid #e9d1b6;
+  border-radius: 5px 5px 30px 30px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.machine-cup::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: 10px;
+  width: 18px;
+  height: 30px;
+  border: 4px solid #e9d1b6;
+  border-radius: 50%;
+}
+
+.machine-cup-liquid {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to bottom, #a86a40, #422316);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: fillCup 4s infinite ease-in-out;
+}
+
+.machine-steam {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  width: 8px;
+  height: 30px;
+  background: #ffffff66;
+  filter: blur(6px);
+  border-radius: 50%;
+  animation: steamRise 4s infinite ease-in-out;
+  opacity: 0;
+}
+.machine-steam:nth-child(1) { transform: translateX(-15px); animation-delay: 2.5s; }
+.machine-steam:nth-child(2) { transform: translateX(0); animation-delay: 2.8s; }
+.machine-steam:nth-child(3) { transform: translateX(15px); animation-delay: 3.1s; }
+
+@keyframes pour {
+  0%, 10% { height: 0; bottom: -25px; }
+  20%, 80% { height: 40px; bottom: -60px; }
+  90%, 100% { height: 0; bottom: -25px; }
+}
+
+@keyframes fillCup {
+  0%, 20% { height: 0%; }
+  80%, 100% { height: 80%; }
+}
+
+@keyframes steamRise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-40px) scaleX(2); opacity: 0; }
 }
 
 /* MENU */
@@ -273,6 +403,7 @@ nav a{font-size:12px}
 .hero p{margin:0 auto 28px auto}
 section{padding:65px 6%}
 .heading h2{font-size:34px}
+.coffee-machine-wrapper { transform: scale(0.8); margin-bottom: 20px; }
 }
 </style>
 </head>
@@ -283,10 +414,10 @@ section{padding:65px 6%}
 <div id="intro">
 <div class="intro-logo">MOCHA</div>
 <div class="cup-area">
-<div class="steam"></div>
-<div class="steam"></div>
-<div class="steam"></div>
-<div class="cup"><div class="coffee"></div></div>
+<div class="steam-intro"></div>
+<div class="steam-intro"></div>
+<div class="steam-intro"></div>
+<div class="cup-intro"><div class="coffee-intro"></div></div>
 </div>
 <div class="plate"></div>
 <p class="loading-text">ՊԱՏՐԱՍՏՈՒՄ ԵՆՔ ՁԵՐ ՍՈՒՐՃԸ...</p>
@@ -313,7 +444,6 @@ section{padding:65px 6%}
 </video>
 <div class="video-overlay"></div>
 </div>
-<!-- Floating Beans -->
 <div class="floating-bean" style="left:10%; animation-duration:12s; font-size:30px;">☕</div>
 <div class="floating-bean" style="left:30%; animation-duration:18s; animation-delay:2s;">☕</div>
 <div class="floating-bean" style="left:60%; animation-duration:15s; animation-delay:5s;">☕</div>
@@ -328,62 +458,77 @@ section{padding:65px 6%}
 
 <!-- MENU -->
 <section id="menu" class="reveal">
-<div class="heading">
-<h2>Մեր Մենյուն</h2>
-<p>Ընտրեք ձեր սիրելի համը մեր թարմ և բարձրորակ տեսականուց</p>
-</div>
-<div class="categories">
-<button class="active" onclick="filterMenu('all', this)">Բոլորը</button>
-<button onclick="filterMenu('hot', this)">Տաք խմիչքներ</button>
-<button onclick="filterMenu('cold', this)">Սառը խմիչքներ</button>
-<button onclick="filterMenu('dessert', this)">Աղանդեր</button>
-</div>
-<div class="products">
-<div class="product" data-category="hot">
-<img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?auto=format&fit=crop&w=400&q=80" alt="Espresso">
-<div class="info">
-<h3>Էսպրեսո</h3>
-<p>Դասական, հագեցած համով իտալական սուրճ</p>
-<div class="bottom">
-<span class="price">600 ֏</span>
-<button class="add" onclick="addToCart('Էսպրեսո', 600)">Ավելացնել</button>
-</div>
-</div>
-</div>
-<div class="product" data-category="hot">
-<img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" alt="Cappuccino">
-<div class="info">
-<h3>Կապուչինո</h3>
-<p>Նուրբ կաթի փրփուրով և էսպրեսոյի հարուստ համով</p>
-<div class="bottom">
-<span class="price">900 ֏</span>
-<button class="add" onclick="addToCart('Կապուչինո', 900)">Ավելացնել</button>
-</div>
-</div>
-</div>
-<div class="product" data-category="cold">
-<img src="https://images.unsplash.com/photo-1517701604599-bb29b5dd7359?auto=format&fit=crop&w=400&q=80" alt="Iced Coffee">
-<div class="info">
-<h3>Սառը Սուրճ</h3>
-<p>Թարմացնող սառը սուրճ սառույցի հետ</p>
-<div class="bottom">
-<span class="price">1200 ֏</span>
-<button class="add" onclick="addToCart('Սառը Սուրճ', 1200)">Ավելացնել</button>
-</div>
-</div>
-</div>
-<div class="product" data-category="dessert">
-<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80" alt="Croissant">
-<div class="info">
-<h3>Կրուասան</h3>
-<p>Թարմ թխված, կարագային փխրուն կրուասան</p>
-<div class="bottom">
-<span class="price">700 ֏</span>
-<button class="add" onclick="addToCart('Կրուասան', 700)">Ավելացնել</button>
-</div>
-</div>
-</div>
-</div>
+  
+  <!-- NEW: COFFEE MACHINE ANIMATION -->
+  <div class="coffee-machine-wrapper">
+    <div class="machine-body"></div>
+    <div class="machine-spout"></div>
+    <div class="coffee-stream"></div>
+    <div class="machine-steam"></div>
+    <div class="machine-steam"></div>
+    <div class="machine-steam"></div>
+    <div class="machine-cup">
+      <div class="machine-cup-liquid"></div>
+    </div>
+  </div>
+  <!-- END NEW ANIMATION -->
+
+  <div class="heading">
+    <h2>Մեր Մենյուն</h2>
+    <p>Ընտրեք ձեր սիրելի համը մեր թարմ և բարձրորակ տեսականուց</p>
+  </div>
+  <div class="categories">
+    <button class="active" onclick="filterMenu('all', this)">Բոլորը</button>
+    <button onclick="filterMenu('hot', this)">Տաք խմիչքներ</button>
+    <button onclick="filterMenu('cold', this)">Սառը խմիչքներ</button>
+    <button onclick="filterMenu('dessert', this)">Աղանդեր</button>
+  </div>
+  <div class="products">
+    <div class="product" data-category="hot">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?auto=format&fit=crop&w=400&q=80" alt="Espresso">
+      <div class="info">
+        <h3>Էսպրեսո</h3>
+        <p>Դասական, հագեցած համով իտալական սուրճ</p>
+        <div class="bottom">
+          <span class="price">600 ֏</span>
+          <button class="add" onclick="addToCart('Էսպրեսո', 600)">Ավելացնել</button>
+        </div>
+      </div>
+    </div>
+    <div class="product" data-category="hot">
+      <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" alt="Cappuccino">
+      <div class="info">
+        <h3>Կապուչինո</h3>
+        <p>Նուրբ կաթի փրփուրով և էսպրեսոյի հարուստ համով</p>
+        <div class="bottom">
+          <span class="price">900 ֏</span>
+          <button class="add" onclick="addToCart('Կապուչինո', 900)">Ավելացնել</button>
+        </div>
+      </div>
+    </div>
+    <div class="product" data-category="cold">
+      <img src="https://images.unsplash.com/photo-1517701604599-bb29b5dd7359?auto=format&fit=crop&w=400&q=80" alt="Iced Coffee">
+      <div class="info">
+        <h3>Սառը Սուրճ</h3>
+        <p>Թարմացնող սառը սուրճ սառույցի հետ</p>
+        <div class="bottom">
+          <span class="price">1200 ֏</span>
+          <button class="add" onclick="addToCart('Սառը Սուրճ', 1200)">Ավելացնել</button>
+        </div>
+      </div>
+    </div>
+    <div class="product" data-category="dessert">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80" alt="Croissant">
+      <div class="info">
+        <h3>Կրուասան</h3>
+        <p>Թարմ թխված, կարագային փխրուն կրուասան</p>
+        <div class="bottom">
+          <span class="price">700 ֏</span>
+          <button class="add" onclick="addToCart('Կրուասան', 700)">Ավելացնել</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- FACTS -->
@@ -550,7 +695,6 @@ function filterMenu(category, btn) {
   products.forEach(p => {
     if (category === 'all' || p.dataset.category === category) {
       p.style.display = 'block';
-      // Re-trigger animation for filtered items
       setTimeout(() => p.style.opacity = '1', 50);
     } else {
       p.style.display = 'none';
